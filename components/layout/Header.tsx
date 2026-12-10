@@ -16,6 +16,61 @@ type HeaderProps = {
   tickerText: string;
 };
 
+type NavItem = (typeof nav)[number];
+
+function NavItemLink({
+  item,
+  className,
+  onHero,
+  pathname,
+  onNavigate,
+}: {
+  item: NavItem;
+  className?: string;
+  onHero?: boolean;
+  pathname?: string;
+  onNavigate?: () => void;
+}) {
+  const external = "external" in item && item.external;
+
+  if (external) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-analytics="outbound_click"
+        className={className}
+        onClick={onNavigate}
+      >
+        {item.label}
+      </a>
+    );
+  }
+
+  const active = pathname ? pathname.startsWith(item.href) : false;
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      className={cn(
+        className,
+        onHero !== undefined &&
+          pathname !== undefined &&
+          (onHero
+            ? active
+              ? "text-white"
+              : "text-white/70 hover:text-white"
+            : active
+              ? "text-brand"
+              : "text-ink/70 hover:text-ink"),
+      )}
+    >
+      {item.label}
+    </Link>
+  );
+}
+
 function HeaderFallback({ tickerText }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-ivory/90 shadow-[0_1px_0_rgba(28,27,25,0.06)] backdrop-blur-xl">
@@ -23,18 +78,16 @@ function HeaderFallback({ tickerText }: HeaderProps) {
         <Link href="/" className="relative flex items-center">
           <SiteLogo priority />
         </Link>
-        <nav className="hidden items-center gap-8 min-[1100px]:flex">
+        <nav className="hidden items-center gap-6 min-[1100px]:flex xl:gap-8">
           {nav.map((item) => (
-            <Link
+            <NavItemLink
               key={item.href}
-              href={item.href}
+              item={item}
               className="text-[11px] font-medium uppercase tracking-[0.22em] text-ink/70 transition-colors hover:text-ink"
-            >
-              {item.label}
-            </Link>
+            />
           ))}
         </nav>
-        <div className="hidden items-center gap-3 min-[1100px]:flex">
+        <div className="hidden flex-col items-stretch gap-1 min-[1100px]:flex">
           <Button asChild size="sm" variant="outline">
             <a
               href={site.portalUrl}
@@ -96,31 +149,28 @@ function HeaderInner({ tickerText }: HeaderProps) {
           <SiteLogo inverted={onHero} priority />
         </Link>
 
-        <nav className="hidden items-center gap-8 min-[1100px]:flex">
+        <nav className="hidden items-center gap-6 min-[1100px]:flex xl:gap-8">
           {nav.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const external = "external" in item && item.external;
             return (
-              <Link
+              <NavItemLink
                 key={item.href}
-                href={item.href}
+                item={item}
+                pathname={pathname}
+                onHero={onHero}
                 className={cn(
                   "text-[11px] font-medium uppercase tracking-[0.22em] transition-colors",
-                  onHero
-                    ? active
-                      ? "text-white"
-                      : "text-white/70 hover:text-white"
-                    : active
-                      ? "text-brand"
-                      : "text-ink/70 hover:text-ink",
+                  external &&
+                    (onHero
+                      ? "text-white/70 hover:text-white"
+                      : "text-ink/70 hover:text-ink"),
                 )}
-              >
-                {item.label}
-              </Link>
+              />
             );
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 min-[1100px]:flex">
+        <div className="hidden flex-col items-stretch gap-1 min-[1100px]:flex">
           <Button
             asChild
             size="sm"
@@ -181,13 +231,12 @@ function HeaderInner({ tickerText }: HeaderProps) {
               </div>
               <nav className="mt-12 flex flex-col gap-6">
                 {nav.map((item) => (
-                  <Link
+                  <NavItemLink
                     key={item.href}
-                    href={item.href}
+                    item={item}
                     className="font-display text-3xl text-ink"
-                  >
-                    {item.label}
-                  </Link>
+                    onNavigate={() => setOpen(false)}
+                  />
                 ))}
               </nav>
               <div className="mt-auto flex flex-col gap-3">

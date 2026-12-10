@@ -148,44 +148,46 @@ export default async function SupplementsPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-stone/25 py-20 lg:py-28">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(28,27,25,0.035) 11px, rgba(28,27,25,0.035) 12px)",
-          }}
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,16rem)]">
-            <Reveal>
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-brand">
-                {productsCopy.eyebrow}
-              </p>
-              <h2 className="mt-3 max-w-2xl font-display text-3xl text-ink md:text-4xl">
-                {productsCopy.title}
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
-                {productsCopy.body}
-              </p>
-            </Reveal>
-            <Reveal delay={0.08} className="relative hidden justify-self-end lg:block">
-              <p
-                className={cn(
-                  scriptFont.className,
-                  "relative z-10 text-right text-3xl leading-tight text-brand",
-                )}
-              >
-                {productsCopy.script}
-              </p>
-              <LeafAccent className="absolute -bottom-8 -right-2 h-36 w-28" />
-            </Reveal>
-          </div>
+      {products.length > 0 ? (
+        <section className="relative overflow-hidden bg-stone/25 py-20 lg:py-28">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.35]"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(28,27,25,0.035) 11px, rgba(28,27,25,0.035) 12px)",
+            }}
+            aria-hidden
+          />
+          <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,16rem)]">
+              <Reveal>
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-brand">
+                  {productsCopy.eyebrow}
+                </p>
+                <h2 className="mt-3 max-w-2xl font-display text-3xl text-ink md:text-4xl">
+                  {productsCopy.title}
+                </h2>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/80">
+                  {productsCopy.body}
+                </p>
+              </Reveal>
+              <Reveal delay={0.08} className="relative hidden justify-self-end lg:block">
+                <p
+                  className={cn(
+                    scriptFont.className,
+                    "relative z-10 text-right text-3xl leading-tight text-brand",
+                  )}
+                >
+                  {productsCopy.script}
+                </p>
+                <LeafAccent className="absolute -bottom-8 -right-2 h-36 w-28" />
+              </Reveal>
+            </div>
 
-          <ProductCategoryFilter products={products} categories={categories} />
-        </div>
-      </section>
+            <ProductCategoryFilter products={products} categories={categories} />
+          </div>
+        </section>
+      ) : null}
 
       <section className="bg-stone/40 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">

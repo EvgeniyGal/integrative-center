@@ -25,6 +25,7 @@ export const site = {
     ],
   },
   portalUrl: "https://phr.charmtracker.com/login.sas?serviceurl=%2Fmain.do",
+  vitaminsShopUrl: "https://us.fullscript.com/s/ebelilovskiy/shop",
   mapsEmbed:
     "https://www.google.com/maps?q=4370+S+Tamiami+Trail+Suite+151+Sarasota+FL+34231&output=embed",
   mapsLink:
@@ -39,6 +40,11 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/patient-resources", label: "Patient Resources" },
+  {
+    href: site.vitaminsShopUrl,
+    label: "Vitamins",
+    external: true,
+  },
   { href: "/news", label: "News" },
   { href: "/location", label: "Location" },
 ] as const;
@@ -48,6 +54,11 @@ export const footerNav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/patient-resources", label: "Patient Resources" },
+  {
+    href: site.vitaminsShopUrl,
+    label: "Vitamins",
+    external: true,
+  },
   { href: "/location", label: "Location" },
   { href: "/contact", label: "Contact" },
 ] as const;

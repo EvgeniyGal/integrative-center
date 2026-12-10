@@ -97,9 +97,21 @@ export async function Footer() {
             <ul className="mt-4 space-y-3">
               {footerNav.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
+                  {"external" in item && item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-analytics="outbound_click"
+                      className={linkClass}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
               <li>
