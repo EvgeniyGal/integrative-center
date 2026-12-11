@@ -60,7 +60,7 @@ export default async function ServicesPage() {
   return (
     <>
       <ListingBreadcrumbJsonLd name="Services" path="/services" />
-      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[8.75rem]">
         <Image
           src="/images/generated/reception.jpg"
           alt="A private consult setting"

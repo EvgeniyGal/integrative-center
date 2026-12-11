@@ -57,7 +57,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         path={`/services/${service.slug}`}
         image={service.imageUrl}
       />
-      <section className="relative isolate min-h-[60svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[60svh] overflow-hidden pt-[8.75rem]">
         <Image
           src={service.imageUrl}
           alt={contentImageAlt(service.title)}

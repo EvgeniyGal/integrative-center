@@ -16,7 +16,7 @@ export default async function NewsPage() {
   return (
     <>
       <ListingBreadcrumbJsonLd name="News" path="/news" />
-      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[8.75rem]">
         <Image
           src="/images/generated/exterior.jpg"
           alt="News and updates from the practice"

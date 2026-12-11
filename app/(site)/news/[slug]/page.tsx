@@ -65,7 +65,7 @@ export default async function ArticlePage({
         publishedAt={article.publishedAt}
         modifiedAt={article.updatedAt}
       />
-      <section className="relative isolate min-h-[60svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[60svh] overflow-hidden pt-[8.75rem]">
         <Image
           src={article.coverImageUrl}
           alt={contentImageAlt(article.title)}

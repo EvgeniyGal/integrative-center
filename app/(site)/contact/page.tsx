@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata(pages.contact);
 
 export default function ContactPage() {
   return (
-    <section className="bg-ivory pt-[7.75rem] pb-24 lg:pb-32">
+    <section className="bg-ivory pt-[8.75rem] pb-24 lg:pb-32">
       <div className="mx-auto grid max-w-7xl gap-16 px-6 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
         <Reveal className="lg:col-span-6">
           <div className="max-w-2xl">

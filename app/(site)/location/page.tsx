@@ -15,7 +15,7 @@ const comingSoonStates = ["New Jersey", "California"] as const;
 
 export default function LocationPage() {
   return (
-    <section className="relative overflow-hidden bg-ivory pt-[7.75rem] pb-24 lg:pb-32">
+    <section className="relative overflow-hidden bg-ivory pt-[8.75rem] pb-24 lg:pb-32">
       <div
         aria-hidden
         className="pointer-events-none absolute -right-8 top-20 h-72 w-72 opacity-40"

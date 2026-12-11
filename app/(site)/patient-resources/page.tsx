@@ -34,7 +34,7 @@ export default async function PatientResourcesPage() {
 
   return (
     <>
-      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[8.75rem]">
         <Image
           src={hero.image}
           alt={hero.imageAlt}

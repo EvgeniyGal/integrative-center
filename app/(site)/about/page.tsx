@@ -30,7 +30,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[7.75rem]">
+      <section className="relative isolate min-h-[70svh] overflow-hidden pt-[8.75rem]">
         <Image
           src="/images/generated/about.jpg"
           alt="The Health & Beauty Integrative Center practice"

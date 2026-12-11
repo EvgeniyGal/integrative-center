@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, X } from "lucide-react";
+import { ExternalLink, Landmark, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -17,6 +17,18 @@ type HeaderProps = {
 };
 
 type NavItem = (typeof nav)[number];
+
+function isNavActive(pathname: string, href: string) {
+  if (pathname === href) return true;
+  if (href === "/") return false;
+  if (!pathname.startsWith(`${href}/`)) return false;
+  // Prefer a more specific nav item when both could match (e.g. Vitamins under Patient Resources).
+  return !nav.some(
+    (item) =>
+      item.href !== href &&
+      (pathname === item.href || pathname.startsWith(`${item.href}/`)),
+  );
+}
 
 function NavItemLink({
   item,
@@ -48,7 +60,7 @@ function NavItemLink({
     );
   }
 
-  const active = pathname ? pathname.startsWith(item.href) : false;
+  const active = pathname ? isNavActive(pathname, item.href) : false;
   return (
     <Link
       href={item.href}
@@ -71,14 +83,65 @@ function NavItemLink({
   );
 }
 
+function UtilityBar({ onHero }: { onHero: boolean }) {
+  return (
+    <div
+      className={cn(
+        "border-b transition-colors duration-500",
+        onHero
+          ? "border-white/15 bg-white/10"
+          : "border-ink/8 bg-stone",
+      )}
+    >
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
+        <a
+          href={site.phoneHref}
+          data-analytics="phone_click"
+          className={cn(
+            "inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.04em] transition-colors",
+            onHero
+              ? "text-white/85 hover:text-white"
+              : "text-ink/75 hover:text-ink",
+          )}
+        >
+          <Landmark
+            className={cn(
+              "size-3.5 shrink-0",
+              onHero ? "text-white/90" : "text-brand",
+            )}
+            aria-hidden
+          />
+          <span>{site.phone}</span>
+        </a>
+        <a
+          href={site.portalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-analytics="portal_click"
+          className={cn(
+            "inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors",
+            onHero
+              ? "text-white/85 hover:text-white"
+              : "text-ink/75 hover:text-ink",
+          )}
+        >
+          Patient Portal
+          <ExternalLink className="size-3 shrink-0 opacity-70" aria-hidden />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function HeaderFallback({ tickerText }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-ivory/90 shadow-[0_1px_0_rgba(28,27,25,0.06)] backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:h-[5.5rem] lg:px-10">
+      <UtilityBar onHero={false} />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 lg:h-[4.25rem] lg:px-10">
         <Link href="/" className="relative flex items-center">
           <SiteLogo priority />
         </Link>
-        <nav className="hidden items-center gap-6 min-[1100px]:flex xl:gap-8">
+        <nav className="hidden items-center gap-5 min-[1100px]:flex xl:gap-7">
           {nav.map((item) => (
             <NavItemLink
               key={item.href}
@@ -87,17 +150,7 @@ function HeaderFallback({ tickerText }: HeaderProps) {
             />
           ))}
         </nav>
-        <div className="hidden flex-col items-stretch gap-1 min-[1100px]:flex">
-          <Button asChild size="sm" variant="outline">
-            <a
-              href={site.portalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-analytics="portal_click"
-            >
-              Patient Portal
-            </a>
-          </Button>
+        <div className="hidden min-[1100px]:block">
           <Button asChild size="sm">
             <Link href="/contact" data-analytics="consult_click">
               Request a consult
@@ -144,12 +197,14 @@ function HeaderInner({ tickerText }: HeaderProps) {
           : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 lg:h-[5.5rem] lg:px-10">
+      <UtilityBar onHero={onHero} />
+
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 lg:h-[4.25rem] lg:px-10">
         <Link href="/" className="relative flex items-center">
           <SiteLogo inverted={onHero} priority />
         </Link>
 
-        <nav className="hidden items-center gap-6 min-[1100px]:flex xl:gap-8">
+        <nav className="hidden items-center gap-5 min-[1100px]:flex xl:gap-7">
           {nav.map((item) => {
             const external = "external" in item && item.external;
             return (
@@ -170,26 +225,7 @@ function HeaderInner({ tickerText }: HeaderProps) {
           })}
         </nav>
 
-        <div className="hidden flex-col items-stretch gap-1 min-[1100px]:flex">
-          <Button
-            asChild
-            size="sm"
-            variant="outline"
-            className={
-              onHero
-                ? "border-white/45 bg-white/10 text-white hover:border-white hover:bg-white/20 hover:text-white"
-                : undefined
-            }
-          >
-            <a
-              href={site.portalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-analytics="portal_click"
-            >
-              Patient Portal
-            </a>
-          </Button>
+        <div className="hidden min-[1100px]:block">
           <Button asChild size="sm" variant={onHero ? "inverted" : "default"}>
             <Link href="/contact" data-analytics="consult_click">
               Request a consult
@@ -253,8 +289,17 @@ function HeaderInner({ tickerText }: HeaderProps) {
                     data-analytics="portal_click"
                   >
                     Patient Portal
+                    <ExternalLink className="size-3.5" aria-hidden />
                   </a>
                 </Button>
+                <a
+                  href={site.phoneHref}
+                  data-analytics="phone_click"
+                  className="inline-flex items-center justify-center gap-2 pt-2 text-sm text-ink/70 transition hover:text-ink"
+                >
+                  <Landmark className="size-4 text-brand" aria-hidden />
+                  {site.phone}
+                </a>
               </div>
             </Dialog.Content>
           </Dialog.Portal>

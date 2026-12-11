@@ -153,7 +153,7 @@ export function ChatWidget({
       // full visual viewport when it is open so the panel never lifts off-screen.
       const topInset = keyboardOpen
         ? edge
-        : Math.max(edge, 88 /* ~5.5rem under fixed header */);
+        : Math.max(edge, 112 /* ~7rem under two-row fixed header */);
       const bottomInset = edge;
 
       setMobileFrame({

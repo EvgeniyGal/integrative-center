@@ -25,7 +25,7 @@ export default async function OfficePoliciesPage() {
   const tocPolicies = policies.filter((policy) => policy.showInToc);
 
   return (
-    <section className="bg-ivory pt-[7.75rem]">
+    <section className="bg-ivory pt-[8.75rem]">
       <div className="mx-auto max-w-4xl px-6 pb-24 pt-12 lg:px-10 lg:pb-32 lg:pt-16">
         <Reveal>
           <Button asChild variant="outline" size="sm" className="rounded-none">
