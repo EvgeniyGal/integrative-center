@@ -205,24 +205,15 @@ function HeaderInner({ tickerText }: HeaderProps) {
         </Link>
 
         <nav className="hidden items-center gap-5 min-[1100px]:flex xl:gap-7">
-          {nav.map((item) => {
-            const external = "external" in item && item.external;
-            return (
-              <NavItemLink
-                key={item.href}
-                item={item}
-                pathname={pathname}
-                onHero={onHero}
-                className={cn(
-                  "text-[11px] font-medium uppercase tracking-[0.22em] transition-colors",
-                  external &&
-                    (onHero
-                      ? "text-white/70 hover:text-white"
-                      : "text-ink/70 hover:text-ink"),
-                )}
-              />
-            );
-          })}
+          {nav.map((item) => (
+            <NavItemLink
+              key={item.href}
+              item={item}
+              pathname={pathname}
+              onHero={onHero}
+              className="text-[11px] font-medium uppercase tracking-[0.22em] transition-colors"
+            />
+          ))}
         </nav>
 
         <div className="hidden min-[1100px]:block">
